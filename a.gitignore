@@ -1,0 +1,56 @@
+# =========================
+# .NET / C# / EF Core
+# =========================
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+*.user
+*.suo
+*.userosscšev
+*.sln.docstates
+*.DotSettings.user
+*.nupkg
+*.snupkg
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+
+# Local SQLite database files (keep Migrations/ committed!)
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Local secrets / user overrides (keep appsettings.json, ignore local overrides)
+appsettings.*.Local.json
+secrets.json
+
+# =========================
+# Angular / Node.js
+# =========================
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/.nx/
+frontend/tmp/
+frontend/out-tsc/
+frontend/coverage/
+frontend/*.log
+frontend/.env*.local
+!frontend/.env.example
+
+# =========================
+# IDEs & Windows / OS
+# =========================
+.vs/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
+*.DS_Store
+Thumbs.db

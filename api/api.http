@@ -1,0 +1,37 @@
+@host = http://localhost:5000
+
+### Health check
+GET {{host}}/health
+
+### OpenAPI document
+GET {{host}}/openapi/v1.json
+
+### Get Admin JWT token
+# @name loginAdmin
+POST {{host}}/api/auth/token
+Content-Type: application/json
+
+{
+  "username": "kartik",
+  "role": "Admin"
+}
+
+### List tasks (paged + filtered)
+GET {{host}}/api/tasks?status=Todo&page=1&pageSize=10
+Authorization: Bearer {{loginAdmin.response.body.token}}
+
+### Create task
+POST {{host}}/api/tasks
+Authorization: Bearer {{loginAdmin.response.body.token}}
+Content-Type: application/json
+
+{
+  "title": "Finish ASP.NET API",
+  "description": "Wire up Angular end to end",
+  "status": 0,
+  "categoryId": 1
+}
+
+### Delete task (Admin only)
+DELETE {{host}}/api/tasks/1
+Authorization: Bearer {{loginAdmin.response.body.token}}
